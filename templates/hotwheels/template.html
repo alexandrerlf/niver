@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Convite de {{child_name}}</title>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d1f4d;--blue:#1a5fd1;--red:#e3241b;--red-dark:#a3150f;--yellow:#ffd21f;--yellow-dark:#e0a400;--steel:#d9dee6;--invite-accent:#e3241b;--invite-on-accent:#fff}
+:root{--navy:#0d1f4d;--red:#e3241b;--yellow:#ffd21f;--steel:#d9dee6;--invite-accent:#e3241b;--invite-on-accent:#fff}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:#0f3f9c;color:var(--navy);font-family:'Nunito',system-ui,sans-serif;font-weight:800;overflow:hidden}
@@ -15,38 +15,40 @@ body{margin:0;background:#0f3f9c;color:var(--navy);font-family:'Nunito',system-u
 .card{position:relative;container-type:inline-size;width:min(100vw,calc(100dvh * 941 / 1672));aspect-ratio:941/1672;overflow:hidden}
 .art{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
 .slot{position:absolute;display:flex;align-items:center;justify-content:center;margin:0;text-align:center;overflow:hidden}
+.outline{-webkit-text-stroke:.035em var(--navy);paint-order:stroke fill;text-shadow:0 .06em 0 var(--navy)}
 
-/* Posições em porcentagem do cartão (941 x 1672). A metade de cima é a arte; os dados ficam embaixo. */
-.plate{position:absolute;left:5%;top:41.4%;width:90%;height:15.6%;background:linear-gradient(180deg,#ff3b2f,var(--red) 55%,var(--red-dark));border:1cqw solid var(--yellow);border-radius:3cqw;box-shadow:0 1.4cqw 0 var(--navy),0 2.4cqw 4cqw rgba(0,0,0,.35);transform:skewX(-6deg);overflow:hidden}
-.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s ease-in-out 1.5s infinite}
-@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.name{left:8%;top:42.2%;width:84%;height:14%;flex-direction:column;gap:0;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:15cqw;line-height:.92;text-transform:uppercase;letter-spacing:.01em;transform:skewX(-6deg)}
-.name .first{display:block;color:#fff;font-size:1em;-webkit-text-stroke:.035em var(--navy);paint-order:stroke fill;text-shadow:0 .06em 0 var(--navy)}
-.name .rest{display:block;color:var(--yellow);font-size:.87em;-webkit-text-stroke:.035em var(--navy);paint-order:stroke fill;text-shadow:0 .06em 0 var(--navy)}
+/* Posições em porcentagem do cartão (941 x 1672), sobre os elementos desenhados na arte:
+   painel azul (nome, idade e frase), três cartões amarelos e a faixa vermelha. */
+.name{left:9%;top:56.2%;width:82%;height:9.2%;flex-direction:column;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:15cqw;line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+.name .first{display:block;color:#fff;font-size:1em}
+.name .rest{display:block;color:var(--yellow);font-size:.87em}
 .name .rest:empty{display:none}
-.age{left:24%;top:57.9%;width:52%;height:5.6%;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:7.4cqw;line-height:1;white-space:nowrap;text-transform:uppercase;color:var(--navy);background:linear-gradient(180deg,#fff,var(--steel) 45%,#aab3c0);border:.7cqw solid var(--navy);border-radius:2cqw;box-shadow:0 .9cqw 0 var(--navy);padding:0 6cqw;background-image:radial-gradient(circle at 3cqw 50%,#7d8796 0 .9cqw,transparent 1cqw),radial-gradient(circle at calc(100% - 3cqw) 50%,#7d8796 0 .9cqw,transparent 1cqw),linear-gradient(180deg,#fff,var(--steel) 45%,#aab3c0)}
+.age{left:27%;top:65.8%;width:46%;height:4.4%;padding:0 6cqw;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:6.6cqw;line-height:1;white-space:nowrap;text-transform:uppercase;color:var(--navy);border:.7cqw solid var(--navy);border-radius:2cqw;box-shadow:0 .9cqw 0 var(--navy);background-image:radial-gradient(circle at 3cqw 50%,#7d8796 0 .9cqw,transparent 1cqw),radial-gradient(circle at calc(100% - 3cqw) 50%,#7d8796 0 .9cqw,transparent 1cqw),linear-gradient(180deg,#fff,var(--steel) 45%,#aab3c0)}
 .age:empty::before{content:"Vamos acelerar!"}
-.message{left:8%;top:64.6%;width:84%;height:7.4%;font-size:4.6cqw;font-weight:900;line-height:1.12;color:#fff;-webkit-text-stroke:.35cqw var(--navy);paint-order:stroke fill;text-shadow:0 .5cqw 0 var(--navy)}
-.message:empty::before{content:"Prepare-se para uma aventura cheia de velocidade, diversão e muitas emoções!"}
+.message{left:12%;top:70.4%;width:76%;height:3.8%;font-size:3.6cqw;font-weight:900;line-height:1.1;color:#fff}
+.message:empty::before{content:"Prepare-se para uma aventura cheia de velocidade e diversão!"}
 
-.tile{position:absolute;top:72.8%;height:12.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;padding:1.2cqw 1.4cqw;background:linear-gradient(180deg,#ffe25a,var(--yellow) 60%,var(--yellow-dark));border:.7cqw solid var(--navy);border-radius:3cqw;box-shadow:0 1cqw 0 var(--navy);color:var(--navy);text-decoration:none;transform:skewX(-4deg);overflow:hidden}
-.tile-date{left:4.5%;width:31%}
-.tile-time{left:37.5%;width:23%}
-.tile-place{left:62.5%;width:33%}
-.icon{flex:none;width:8.4cqw;height:8.4cqw}
+.tile{position:absolute;top:74.9%;height:9%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;padding:.8cqw 1.6cqw;color:var(--navy);text-decoration:none;overflow:hidden;border-radius:3cqw}
+.tile-date{left:7.6%;width:26.2%}
+.tile-time{left:36.8%;width:24.6%}
+.tile-place{left:64.4%;width:28.4%}
+.icon{flex:none;width:6.6cqw;height:6.6cqw}
 .tile .row{flex:none;display:flex;align-items:center;justify-content:center;width:100%;overflow:hidden;white-space:nowrap;line-height:1}
-.date-day{height:22%;font-size:5.4cqw;font-weight:900}
-.date-week{height:17%;font-size:3.6cqw}
-.time-value{height:34%;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:8cqw}
-.place-value{flex:none;height:34%;width:100%;display:flex;align-items:center;justify-content:center;font-size:3.8cqw;font-weight:900;line-height:1.05;text-align:center;overflow:hidden}
-.more{flex:none;font-size:2.8cqw;text-decoration:underline}
+.date-day{height:22%;font-size:4.8cqw;font-weight:900}
+.date-week{height:17%;font-size:3.3cqw}
+.time-value{height:36%;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:7.6cqw}
+.place-value{flex:none;height:36%;width:100%;display:flex;align-items:center;justify-content:center;font-size:3.5cqw;font-weight:900;line-height:1.05;text-align:center;overflow:hidden}
+.more{flex:none;font-size:2.6cqw;text-decoration:underline}
 
-.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:2.4cqw;padding:0 3cqw;border-radius:2.6cqw;font-family:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .1s,filter .15s}
-.btn:hover,.btn:focus-visible,.tile-place:hover,.tile-place:focus-visible{filter:brightness(1.06);outline:.8cqw solid #fff;outline-offset:.3cqw}
-.btn:active{transform:translateY(.6cqw) skewX(-6deg);box-shadow:0 .3cqw 0 var(--navy)}
-.btn-rsvp{left:10%;top:87.2%;width:80%;height:6.4%;font-size:6.4cqw;color:#fff;background:linear-gradient(180deg,#ff3b2f,var(--red) 60%,var(--red-dark));border:.8cqw solid var(--yellow);box-shadow:0 1.1cqw 0 var(--navy);transform:skewX(-6deg);text-shadow:0 .5cqw 0 var(--navy)}
-.btn-gifts{left:24%;top:94.6%;width:52%;height:4%;font-size:3.9cqw;color:var(--navy);background:#fff;border:.6cqw solid var(--navy);box-shadow:0 .8cqw 0 var(--navy);transform:skewX(-6deg)}
-.flag{flex:none;width:1.15em;height:1.15em}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:2.4cqw;padding:0 3cqw;font-family:inherit;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s,filter .15s}
+.btn:hover,.btn:focus-visible,.tile-place:hover,.tile-place:focus-visible{filter:brightness(1.08);outline:.8cqw solid #fff;outline-offset:.3cqw}
+.btn:active{transform:translateY(.5cqw)}
+/* A faixa vermelha é da arte: o botão é transparente por cima dela. */
+.btn-rsvp{left:16.6%;top:85.2%;width:69%;height:6.6%;border:0;border-radius:2.4cqw;background:transparent;color:#fff;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:5.4cqw;white-space:nowrap;text-transform:uppercase;letter-spacing:.01em;overflow:hidden}
+.btn-rsvp::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);animation:shine 5s ease-in-out 1.5s infinite;pointer-events:none}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn-gifts{left:22%;top:93.6%;width:56%;height:4.2%;font-size:3.7cqw;white-space:nowrap;color:var(--navy);background:#fff;border:.6cqw solid var(--navy);border-radius:2.4cqw;box-shadow:0 .8cqw 0 var(--navy)}
+.flag{flex:none;width:1em;height:1em}
 
 /* Janelas do sistema, no visual do tema. */
 .nv-dialog.nv-dialog{width:min(92vw,430px);max-width:none;max-height:calc(100dvh - 24px);overflow:auto;color:#0d1f4d;font:800 17px/1.3 'Nunito',system-ui,sans-serif}
@@ -68,7 +70,7 @@ body{margin:0;background:#0f3f9c;color:var(--navy);font-family:'Nunito',system-u
 .nv-dialog .nv-box ul{margin:0;padding:0;list-style:none}
 .nv-dialog .nv-box li{margin:0 0 8px;padding:9px 14px;border:3px solid #0d1f4d;border-radius:14px;background:#ffe9a3}
 .nv-dialog .nv-box li b{color:#a3150f;font-weight:900}
-@media (prefers-reduced-motion:reduce){.plate::after{animation:none;display:none}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.btn-rsvp::after{animation:none;display:none}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -76,10 +78,9 @@ body{margin:0;background:#0f3f9c;color:var(--navy);font-family:'Nunito',system-u
 <img class="bg" src="{{art_url}}" alt="">
 <main class="card">
   <img class="art" src="{{art_url}}" alt="Carrinhos de corrida acelerando numa pista laranja com looping e bandeiras quadriculadas">
-  <div class="plate"></div>
-  <h1 class="slot name" data-fit aria-label="{{child_name}}"><span class="first">{{child_name_first}}</span><span class="rest">{{child_name_rest}}</span></h1>
+  <h1 class="slot name outline" data-fit aria-label="{{child_name}}"><span class="first">{{child_name_first}}</span><span class="rest">{{child_name_rest}}</span></h1>
   <p class="slot age" data-fit>{{age_label}}</p>
-  <p class="slot message" data-fit>{{message}}</p>
+  <p class="slot message outline" data-fit>{{message}}</p>
 
   <div class="tile tile-date">
     <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="6" fill="#fff" stroke="#0d1f4d" stroke-width="4"/><path d="M5 19h38" stroke="#0d1f4d" stroke-width="4"/><rect x="7" y="11" width="34" height="7" fill="#e3241b"/><path d="M15 5v9M33 5v9" stroke="#0d1f4d" stroke-width="4" stroke-linecap="round"/><path d="M13 26h5M21.5 26h5M30 26h5M13 34h5M21.5 34h5" stroke="#0d1f4d" stroke-width="4" stroke-linecap="round"/></svg>
@@ -96,7 +97,7 @@ body{margin:0;background:#0f3f9c;color:var(--navy);font-family:'Nunito',system-u
     <span class="more">ver no mapa</span>
   </a>
 
-  <button class="btn btn-rsvp" type="button" data-action="rsvp">
+  <button class="btn btn-rsvp outline" type="button" data-action="rsvp">
     <svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M5 3h15v11H5z" fill="#fff"/><path d="M5 3h3.75v3.67H5zM12.5 3h3.75v3.67H12.5zM8.75 6.67h3.75v3.67H8.75zM16.25 6.67H20v3.67h-3.75zM5 10.33h3.75V14H5zM12.5 10.33h3.75V14H12.5z" fill="#0d1f4d"/></svg>
     Confirmar presença
   </button>
