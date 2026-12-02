@@ -1,0 +1,19 @@
+:root{
+  --ink:#134a5e;--paper:#fff6ec;--page:#1e9fb8;
+  --accent:#ff8fa3;--on-accent:#134a5e;--soft:#eadfff;--on-soft:#134a5e;
+  --hello:#7c4fc8;--name:#134a5e;--age:#ffd27a;--on-age:#134a5e;--link:#16739a;
+  --tile-1:#a5efe6;--tile-2:#e3d1ff;--tile-3:#ff8fa3;--on-tile-3:#134a5e;
+  --backdrop:rgba(9,52,70,.74);
+  --font-title:'Baloo 2',ui-rounded,system-ui,sans-serif;--title-weight:800
+}
+.name{line-height:.95;padding-top:1cqw}
+/* Concha e estrela nos cantos da placa do nome. */
+.board::before,.board::after{content:"";position:absolute;background-repeat:no-repeat;background-size:contain}
+.board::before{left:-4cqw;top:-5cqw;width:13cqw;height:12cqw;transform:rotate(-18deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-42 -44 84 80'%3E%3Cpath d='M0 28 L-38 -6 Q0 -60 38 -6Z' fill='%23ffc1c9' stroke='%23134a5e' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M0 26 L-20 -24 M0 26 L0 -34 M0 26 L20 -24' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='-12' y='22' width='24' height='12' rx='5' fill='%23ffc1c9' stroke='%23134a5e' stroke-width='5'/%3E%3C/svg%3E")}
+.board::after{right:-3.5cqw;top:-4.5cqw;width:11cqw;height:11cqw;transform:rotate(16deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 60 60'%3E%3Cpolygon points='0,-24 6,-8 23,-7 9,4 14,20 0,10 -14,20 -9,4 -23,-7 -6,-8' fill='%23ffd27a' stroke='%23134a5e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='0' cy='-12' r='2' fill='%23fff'/%3E%3Ccircle cx='9' cy='-2' r='2' fill='%23fff'/%3E%3Ccircle cx='-9' cy='-2' r='2' fill='%23fff'/%3E%3C/svg%3E")}
+
+/* Bolhas subindo e luz balançando, só com CSS. */
+.fx .bubble{position:absolute;bottom:-6cqw;width:var(--s,3cqw);height:var(--s,3cqw);border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 14%,rgba(255,255,255,.22) 34%,rgba(255,255,255,.08) 70%);box-shadow:inset 0 0 0 .3cqw rgba(255,255,255,.6);animation:rise var(--t,9s) linear var(--d,0s) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(1.6cqw,-92cqw)}100%{transform:translate(-1cqw,-185cqw);opacity:.9}}
+.fx .beam{position:absolute;top:-2%;width:14cqw;height:80%;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0));transform-origin:top center;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg);opacity:.5}to{transform:rotate(6deg);opacity:.9}}

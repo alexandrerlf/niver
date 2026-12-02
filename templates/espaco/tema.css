@@ -1,0 +1,23 @@
+:root{
+  --ink:#241a5c;--paper:#fffaf0;--page:#1d1a5e;
+  --accent:#ffb21e;--on-accent:#241a5c;--soft:#c9f2ff;--on-soft:#241a5c;
+  --hello:#6a3fd1;--name:#241a5c;--age:#ff8a3d;--on-age:#241a5c;--link:#5b35c4;
+  --tile-1:#9ff3ff;--tile-2:#ffe27a;--tile-3:#c9b2ff;--on-tile-3:#241a5c;
+  --focus:#ffe27a;--backdrop:rgba(10,8,40,.8);
+  --font-title:'Righteous',ui-rounded,system-ui,sans-serif;--title-weight:400
+}
+.hello{letter-spacing:.08em}
+.name{letter-spacing:.01em}
+.time-value{letter-spacing:.02em}
+/* Planeta com anel e estrela em cantos opostos da placa do nome. */
+.board::before,.board::after{content:"";position:absolute;background-repeat:no-repeat;background-size:contain}
+.board::after{right:-5.5cqw;top:-6cqw;width:15cqw;height:12cqw;transform:rotate(-14deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -40 120 80'%3E%3Ccircle r='26' fill='%23ff8a3d' stroke='%23241a5c' stroke-width='5'/%3E%3Cpath d='M-22 -8 Q0 -14 22 -8' stroke='%23ffcf9a' stroke-width='5' fill='none'/%3E%3Cellipse rx='52' ry='13' fill='none' stroke='%23241a5c' stroke-width='11'/%3E%3Cellipse rx='52' ry='13' fill='none' stroke='%23ffd65c' stroke-width='5'/%3E%3Cpath d='M-24 -6 A26 26 0 0 1 24 -6' fill='%23ff8a3d'/%3E%3Cpath d='M-25 -7 A26 26 0 0 1 25 -7' fill='none' stroke='%23241a5c' stroke-width='5'/%3E%3C/svg%3E")}
+.board::before{left:-3.5cqw;bottom:-3.5cqw;width:9cqw;height:9cqw;transform:rotate(12deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 60 60'%3E%3Cpolygon points='0,-24 6,-8 23,-7 9,4 14,20 0,10 -14,20 -9,4 -23,-7 -6,-8' fill='%23ffe27a' stroke='%23241a5c' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* Estrelas piscando, estrela cadente e chama do foguete, só com CSS. */
+.fx .twinkle{position:absolute;width:var(--s,3cqw);height:var(--s,3cqw);background:var(--c,#fff);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle var(--t,2.6s) ease-in-out var(--d,0s) infinite}
+@keyframes twinkle{0%,100%{transform:scale(.35) rotate(0);opacity:.35}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.fx .shooting{position:absolute;top:var(--y,6%);left:-30%;width:26cqw;height:.7cqw;border-radius:99cqw;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(18deg);opacity:0;animation:shoot var(--t,9s) ease-in var(--d,0s) infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(18deg);opacity:0}2%{opacity:1}12%{transform:translate(150cqw,48cqw) rotate(18deg);opacity:0}100%{opacity:0}}
+.fx .flame{position:absolute;left:8.4%;top:26.2%;width:6.5cqw;height:11cqw;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,243,160,.95),rgba(255,178,30,.6) 45%,rgba(255,90,31,0) 72%);transform:rotate(28deg);transform-origin:50% 10%;animation:flicker .35s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:rotate(28deg) scale(.85,.8);opacity:.75}to{transform:rotate(28deg) scale(1.05,1.12);opacity:1}}
