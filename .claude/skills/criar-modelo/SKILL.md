@@ -7,6 +7,16 @@ description: Cria ou ajusta um modelo de convite do Niver (arte limpa + HTML com
 
 Um modelo é uma arte de fundo sem dados escritos mais um HTML que coloca nome, data, local e botões por cima. Os modelos prontos ficam em `templates/<tema>/` e servem de referência: `minecraft` posiciona os textos sobre áreas desenhadas na arte; `bluey` desenha cartões e botões no próprio HTML, o que permite trocar a arte sem reposicionar nada.
 
+Os temas novos (`sereia`, `safari`, `dinossauros`, `fazendinha`, `espaco`, `unicornio`) usam o **layout-base** em `templates/_base/base.html`. Cada um tem só:
+
+- `tema.json`: nome, link do Google Fonts, texto alternativo da arte, saudação, idade e mensagem padrão;
+- `tema.css`: as variáveis de cor e fonte (`--ink`, `--paper`, `--accent`, `--tile-1`...) e o CSS próprio do tema;
+- `icone.svg`: o ícone do botão de confirmar presença;
+- `efeitos.html` (opcional): enfeites animados só com CSS, por cima da arte e atrás dos cartões;
+- `cenario.svg` e `arte.jpg`: a arte editável e a exportada.
+
+`node scripts/gerar-modelos.mjs` monta o `template.html` de todos esses temas. Não edite o `template.html` deles à mão: o teste `src/lib/templates.test.ts` falha se ele estiver diferente do que o gerador produz. Para um tema novo, prefira o layout-base: copie a pasta de um tema parecido e troque arte, cores e efeitos.
+
 ## 1. Combine com o dono antes de começar
 
 Pergunte, numa única rodada:
@@ -19,11 +29,13 @@ Pergunte, numa única rodada:
 - Tamanho 941 × 1672 (proporção 9:16 do cartão), JPG com qualidade perto de 90, até 8 MB.
 - Sem nome, idade, data, local ou qualquer texto do cliente. Esses dados entram pelo HTML.
 - Deixe livre a área onde os textos e botões vão ficar.
-- Guarde a fonte editável junto (por exemplo `cenario.svg`) e o resultado final como `arte.jpg`.
+- Guarde a fonte editável junto (por exemplo `cenario.svg`) e o resultado final como `arte.jpg`. Para exportar um `cenario.svg`: `node scripts/exportar-arte.mjs templates/<tema>`.
+- No layout-base, a parte de cima (até 31% da altura) é a cena principal; de 31% a 90% ficam os cartões, então ali a arte é só fundo calmo, com enfeites apenas nas bordas; de 90% para baixo vai o chão do cenário.
+- Arte própria: nada que lembre personagem ou marca conhecida (nada de sereia ruiva de cauda verde, leão de filme, traje de astronauta de desenho famoso).
 
 ## 3. HTML
 
-Comece de `templates/bluey/template.html`, que já tem a estrutura certa. Regras que o app valida (`templateProblems` em `src/lib/render.ts`):
+Com o layout-base, o HTML já vem pronto: você mexe só em `tema.css` e `efeitos.html` e roda o gerador. Fora dele, comece de `templates/bluey/template.html`, que já tem a estrutura certa. Regras que o app valida (`templateProblems` em `src/lib/render.ts`):
 
 - Campos obrigatórios: `{{art_url}}`, `{{child_name}}`, `{{event_date}}` ou `{{event_date_short}}`, `{{event_time}}`, `{{location_name}}`.
 - Campos opcionais: `{{child_name_first}}`, `{{child_name_rest}}`, `{{age_label}}`, `{{event_weekday}}`, `{{message}}`.

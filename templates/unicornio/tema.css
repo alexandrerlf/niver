@@ -1,0 +1,25 @@
+:root{
+  --ink:#5a2a6e;--paper:#fff8fc;--page:#d9bdf0;
+  --accent:#ff9ec7;--on-accent:#5a2a6e;--soft:#ebe0ff;--on-soft:#5a2a6e;
+  --hello:#a03c86;--name:#7a3fb4;--age:#fff0a3;--on-age:#5a2a6e;--link:#8a3fb0;
+  --tile-1:#c4f0dd;--on-tile-1:#5a2a6e;--tile-2:#fff0a3;--on-tile-2:#5a2a6e;--tile-3:#dcc8ff;--on-tile-3:#5a2a6e;
+  --backdrop:rgba(70,30,90,.72);
+  --font-title:'Grandstander',ui-rounded,system-ui,sans-serif;--title-weight:800
+}
+/* Nome em degradê de arco-íris, escuro o bastante para ler sobre a placa clara. */
+.name{background:linear-gradient(100deg,#d63f88 0%,#9a4fe0 50%,#2a8f84 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .45cqw 0 rgba(90,42,110,.18));padding:0 1cqw}
+.board{background:linear-gradient(#fff8fc,#fff0f8)}
+/* Coração e estrela nos cantos da placa do nome. */
+.board::before,.board::after{content:"";position:absolute;background-repeat:no-repeat;background-size:contain}
+.board::before{left:-4cqw;top:-4.6cqw;width:12cqw;height:11cqw;transform:rotate(-16deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -28 60 52'%3E%3Cpath d='M0 20 C-27 1 -29 -16 -16 -22 C-8 -25 0 -18 0 -13 C0 -18 8 -25 16 -22 C29 -16 27 1 0 20Z' fill='%23ff9ec7' stroke='%235a2a6e' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M-15 -12 Q-12 -17 -6 -16' stroke='%23fff' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.board::after{right:-3.6cqw;top:-4.8cqw;width:11cqw;height:11cqw;transform:rotate(14deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 60 60'%3E%3Cpolygon points='0,-24 6,-8 23,-7 9,4 14,20 0,10 -14,20 -9,4 -23,-7 -6,-8' fill='%23ffe37a' stroke='%235a2a6e' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M-4 -10 L-1 -16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* Brilhos piscando e corações flutuando, só com CSS. */
+.fx .twinkle{position:absolute;width:var(--s,4cqw);height:var(--s,4cqw);background:var(--c,#fff);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle var(--t,2.6s) ease-in-out var(--d,0s) infinite}
+@keyframes twinkle{0%,100%{transform:scale(.3) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.fx .heart{position:absolute;bottom:-8cqw;width:var(--s,4cqw);height:var(--s,4cqw);fill:var(--c,#ff9ec7);opacity:0;animation:float var(--t,12s) ease-in-out var(--d,0s) infinite}
+@keyframes float{0%{transform:translate(0,0) rotate(-8deg);opacity:0}10%{opacity:.95}50%{transform:translate(2cqw,-92cqw) rotate(8deg)}90%{opacity:.9}100%{transform:translate(-1cqw,-185cqw) rotate(-6deg);opacity:0}}
+/* A Grandstander é larga: os botões ficam numa linha só. */
+
+.btn-rsvp{font-size:5.4cqw}
+.btn-gifts{font-size:3.7cqw}

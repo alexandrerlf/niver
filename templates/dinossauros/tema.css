@@ -1,0 +1,31 @@
+:root{
+  --ink:#1f3b2c;--paper:#fff7e2;--page:#7dbf6e;
+  --accent:#ff9a3c;--on-accent:#1f3b2c;--soft:#dff3bf;--on-soft:#1f3b2c;
+  --hello:#b8460f;--name:#1f3b2c;--age:#ffd25c;--on-age:#1f3b2c;--link:#16705f;
+  --tile-1:#bfe98f;--tile-2:#ffd25c;--tile-3:#5cc4b4;--on-tile-3:#1f3b2c;
+  --backdrop:rgba(20,45,28,.74);
+  --font-title:'Luckiest Guy',ui-rounded,system-ui,sans-serif;--title-weight:400
+}
+.hello{letter-spacing:.08em;font-size:3.9cqw}
+.name{padding-top:1.4cqw;letter-spacing:.02em;color:var(--name);text-shadow:0 .5cqw 0 #ffd25c}
+.age{padding-top:.6cqw;letter-spacing:.04em}
+.time-value{padding-top:.8cqw}
+.tile b{padding:1.2cqw 0 .5cqw;letter-spacing:.08em}
+.btn{padding-top:.8cqw;letter-spacing:.03em}
+.btn-rsvp{font-size:5.3cqw;gap:2.4cqw}
+.btn-gifts{font-size:3.6cqw}
+.nv-dialog .nv-box h2{letter-spacing:.03em}
+.nv-dialog .nv-btn{padding-top:3px;letter-spacing:.04em}
+/* Folha e pegada nos cantos da placa do nome. */
+.board::before,.board::after{content:"";position:absolute;background-repeat:no-repeat;background-size:contain}
+.board::before{left:-4.5cqw;top:-5.5cqw;width:14cqw;height:12cqw;transform:rotate(-24deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -30 100 60'%3E%3Cpath d='M-44 0 Q-10 -30 40 -4 Q0 26 -44 0Z' fill='%236cc46a' stroke='%231f3b2c' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M-44 0 Q0 -4 40 -4 M-20 -2 L-8 -14 M-20 -2 L-8 8 M4 -3 L16 -15 M4 -3 L16 7' stroke='%231f3b2c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.board::after{right:-3cqw;top:-5cqw;width:10.5cqw;height:11.5cqw;transform:rotate(18deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -38 64 72'%3E%3Cg fill='%23ff9a3c' stroke='%231f3b2c' stroke-width='3.5'%3E%3Cellipse cx='0' cy='12' rx='17' ry='18'/%3E%3Cellipse cx='-17' cy='-13' rx='6.5' ry='12' transform='rotate(-25 -17 -13)'/%3E%3Cellipse cx='0' cy='-21' rx='6.5' ry='13'/%3E%3Cellipse cx='17' cy='-13' rx='6.5' ry='12' transform='rotate(25 17 -13)'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Fumaça do vulcão, folhas caindo e a pegada do botão pulando, só com CSS. */
+.fx .puff{position:absolute;left:58.6%;top:12%;width:var(--s,6cqw);height:var(--s,6cqw);margin-left:calc(var(--s,6cqw) / -2);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0 30%,#efe8df 70%);opacity:0;animation:puff var(--t,6s) ease-out var(--d,0s) infinite}
+@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.85}100%{transform:translate(var(--x,3cqw),-16cqw) scale(1.5);opacity:0}}
+.fx .leaf{position:absolute;top:-6cqw;width:5cqw;height:3cqw;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#7fd45f,#3f9a52);animation:fall var(--t,12s) linear var(--d,0s) infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(4cqw,45cqw) rotate(90deg)}50%{transform:translate(-2cqw,90cqw) rotate(200deg)}75%{transform:translate(3cqw,135cqw) rotate(290deg)}100%{transform:translate(0,185cqw) rotate(380deg)}}
+.btn-rsvp .icon{animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-1.4cqw) rotate(-8deg)}90%{transform:translateY(0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.btn-rsvp .icon{animation:none}}

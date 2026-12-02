@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convite de {{child_name}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout-base dos temas. Cada tema muda só as variáveis e acrescenta o próprio CSS no fim. */
+:root{
+  --ink:#27376b;--paper:#fdf1d6;--card:#fff;--page:#3f7fc4;
+  --accent:#f7a440;--on-accent:var(--ink);--soft:var(--paper);--on-soft:var(--ink);
+  --hello:#4f8fd6;--name:var(--ink);--age:var(--accent);--on-age:var(--ink);--link:var(--hello);
+  --tile-1:#bfe3fb;--on-tile-1:var(--ink);--tile-2:#ffd35c;--on-tile-2:var(--ink);--tile-3:#ef7b5a;--on-tile-3:#fff;
+  --message:rgba(255,255,255,.92);--focus:#fff;--backdrop:rgba(26,40,84,.72);
+  --font-title:'Fredoka',ui-rounded,system-ui,sans-serif;--font-body:'Nunito',ui-rounded,system-ui,sans-serif;
+  --title-weight:700;--line:.6cqw;--lift:1cqw;--round-board:6cqw;--round-box:5cqw;--round-tile:4.4cqw;
+  --invite-accent:var(--accent);--invite-on-accent:var(--on-accent)
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-body);font-weight:600;overflow:hidden}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(26px) brightness(.8) saturate(1.1);pointer-events:none}
+.card{position:relative;container-type:inline-size;width:min(100vw,calc(100dvh * 941 / 1672));aspect-ratio:941/1672;overflow:hidden}
+.art{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.slot{position:absolute;display:flex;align-items:center;justify-content:center;margin:0;text-align:center;overflow:hidden}
+
+/* As posições são porcentagens do cartão (941 x 1672). A arte deixa livre a faixa de 31% a 90%. */
+.board{position:absolute;left:9%;top:31.4%;width:82%;height:14.4%;background:var(--paper);border:var(--line) solid var(--ink);border-radius:var(--round-board);box-shadow:0 var(--lift) 0 var(--ink)}
+.hello{left:14%;top:32.5%;width:72%;height:2.9%;font-family:var(--font-title);font-size:3.8cqw;font-weight:var(--title-weight);letter-spacing:.06em;text-transform:uppercase;color:var(--hello)}
+.name{left:12%;top:35.2%;width:76%;height:8.4%;font-family:var(--font-title);font-size:13cqw;font-weight:var(--title-weight);line-height:1;color:var(--name);text-wrap:balance}
+.age{left:29%;top:43.8%;width:42%;height:4.6%;font-family:var(--font-title);font-size:5.2cqw;font-weight:var(--title-weight);line-height:1;white-space:nowrap;color:var(--on-age);background:var(--age);border:var(--line) solid var(--ink);border-radius:99cqw;box-shadow:0 .8cqw 0 var(--ink)}
+.message{left:13%;top:50.8%;width:74%;height:8.2%;padding:1.2cqw 4cqw;font-size:4.2cqw;font-weight:700;line-height:1.15;background:var(--message);border:var(--line) solid var(--ink);border-radius:var(--round-box);box-shadow:0 .8cqw 0 var(--ink)}
+
+.tile{position:absolute;top:61.2%;width:24.6%;height:12.4%;display:flex;flex-direction:column;background:var(--card);border:var(--line) solid var(--ink);border-radius:var(--round-tile);box-shadow:0 .8cqw 0 var(--ink);overflow:hidden;color:var(--ink);text-decoration:none}
+.tile b{flex:none;display:block;padding:.9cqw 0 .7cqw;font-family:var(--font-title);font-size:3.2cqw;font-weight:var(--title-weight);letter-spacing:.06em;text-transform:uppercase;text-align:center;border-bottom:var(--line) solid var(--ink)}
+.tile-date{left:10.1%}.tile-date b{background:var(--tile-1);color:var(--on-tile-1)}
+.tile-time{left:37.7%}.tile-time b{background:var(--tile-2);color:var(--on-tile-2)}
+.tile-place{left:65.3%}.tile-place b{background:var(--tile-3);color:var(--on-tile-3)}
+.tile .value{flex:1;margin:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 1.2cqw;text-align:center;overflow:hidden}
+/* O ajuste de fonte (data-fit) precisa de caixas com altura fixa. */
+.tile .row{flex:none;display:flex;align-items:center;justify-content:center;width:100%;overflow:hidden;white-space:nowrap}
+.date-day{height:44%;font-size:4.7cqw;font-weight:800;line-height:1}
+.date-week{height:28%;font-size:3.4cqw;line-height:1}
+.time-value{font-family:var(--font-title);font-size:6.8cqw;font-weight:var(--title-weight);line-height:1;white-space:nowrap}
+.place-value{font-size:3.6cqw;font-weight:700;line-height:1.08}
+.tile .more{flex:none;padding:0 0 .9cqw;font-size:2.7cqw;font-weight:700;text-align:center;color:var(--link);text-decoration:underline}
+
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:2cqw;padding:0 3cqw;white-space:nowrap;overflow:hidden;border:var(--line) solid var(--ink);border-radius:99cqw;font-family:var(--font-title);font-weight:var(--title-weight);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .1s,filter .15s}
+.btn:hover,.btn:focus-visible,.tile-place:hover,.tile-place:focus-visible{filter:brightness(1.06);outline:.7cqw solid var(--focus);outline-offset:.3cqw}
+.btn:active{transform:translateY(.6cqw);box-shadow:0 .3cqw 0 var(--ink)}
+.btn-rsvp{left:14%;top:75.6%;width:72%;height:6.8%;font-size:6cqw;color:var(--on-accent);background:var(--accent);box-shadow:0 1.1cqw 0 var(--ink)}
+.btn-gifts{left:23%;top:84%;width:54%;height:4.6%;font-size:4.1cqw;color:var(--on-soft);background:var(--soft);box-shadow:0 .9cqw 0 var(--ink)}
+.icon{width:1.15em;height:1.15em;flex:none;fill:currentColor}
+
+/* Janelas do sistema, no visual do tema. */
+.nv-dialog.nv-dialog{width:min(92vw,430px);max-width:none;max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);font:600 17px/1.3 var(--font-body)}
+.nv-dialog.nv-dialog::backdrop{background:var(--backdrop)}
+.nv-dialog .nv-box{background:var(--paper);border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:22px 20px 20px}
+.nv-dialog .nv-box h2{margin:0 0 8px;font-family:var(--font-title);font-size:27px;font-weight:var(--title-weight);line-height:1.1;color:var(--ink)}
+.nv-dialog .nv-sub{margin:0 0 10px;opacity:.9}
+.nv-dialog .nv-box label{margin:12px 0 4px;font-weight:700}
+.nv-dialog .nv-box input{min-height:48px;padding:8px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font-size:18px}
+.nv-dialog .nv-box input:focus{outline:3px solid var(--link);outline-offset:2px}
+.nv-dialog .nv-row{gap:10px;margin-top:18px}
+.nv-dialog .nv-btn{flex:.7;min-height:48px;border:3px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font-family:var(--font-title);font-size:17px;font-weight:var(--title-weight);box-shadow:0 4px 0 var(--ink)}
+.nv-dialog .nv-btn:hover,.nv-dialog .nv-btn:focus-visible{filter:brightness(1.05);outline:3px solid var(--link);outline-offset:2px}
+.nv-dialog .nv-btn.nv-primary{flex:1;background:var(--accent);color:var(--on-accent);border-color:var(--ink)}
+.nv-dialog .nv-status{font-weight:700}
+.nv-dialog .nv-error{color:#b3261e}
+.nv-dialog .nv-ok{color:#1c7a45}
+.nv-dialog .nv-hint{opacity:.75}
+.nv-dialog .nv-box ul{margin:0;padding:0;list-style:none}
+.nv-dialog .nv-box li{margin:0 0 8px;padding:9px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff}
+.nv-dialog .nv-box li b{color:var(--link);font-weight:800}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.fx *,.fx *::before,.fx *::after{animation:none!important}}
+
+/* Tema: Fazendinha */
+.age:empty::before{content:"Parabéns!"}
+.message:empty::before{content:"Vem brincar com a bicharada e comemorar com a gente! Vai ter muita diversão na fazendinha."}
+:root{
+  --ink:#4a2a1a;--paper:#fff8e7;--page:#7cc35a;
+  --accent:#c4372c;--on-accent:#fff;--soft:#ffe08a;--on-soft:#4a2a1a;
+  --hello:#2e7a24;--name:#b02f27;--age:#ffd24d;--on-age:#4a2a1a;--link:#2f6aa3;
+  --tile-1:#a7dbf7;--tile-2:#ffd24d;--tile-3:#8fd065;--on-tile-3:#4a2a1a;
+  --backdrop:rgba(58,30,14,.72);
+  --font-title:'Sniglet',ui-rounded,system-ui,sans-serif;--title-weight:800
+}
+/* Toalha xadrez em volta da placa do nome. */
+.board{padding:1.3cqw;background:linear-gradient(var(--paper),var(--paper)) content-box,repeating-linear-gradient(0deg,rgba(196,55,44,.55) 0 1.3cqw,transparent 1.3cqw 2.6cqw),repeating-linear-gradient(90deg,rgba(196,55,44,.55) 0 1.3cqw,#fff 1.3cqw 2.6cqw)}
+.hello{top:33%}
+.name{line-height:1.05}
+.tile b{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1.1cqw,transparent 1.1cqw 2.2cqw)}
+/* Girassol e pintinho nos cantos da placa. */
+.board::before,.board::after{content:"";position:absolute;background-repeat:no-repeat;background-size:contain}
+.board::before{left:-4.5cqw;top:-5.5cqw;width:13cqw;height:13cqw;transform:rotate(-12deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-46 -46 92 92'%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%280%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%2830%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%2860%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%2890%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28120%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28150%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28180%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28210%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28240%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28270%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28300%29'/%3E%3Cellipse cx='0' cy='-28' rx='9' ry='17' fill='%23ffc928' stroke='%234a2a1a' stroke-width='3' transform='rotate%28330%29'/%3E%3Ccircle r='19' fill='%237a4a1e' stroke='%234a2a1a' stroke-width='3'/%3E%3Ccircle cx='-6' cy='-5' r='2.6' fill='%235a3412'/%3E%3Ccircle cx='5' cy='3' r='2.6' fill='%235a3412'/%3E%3Ccircle cx='-2' cy='8' r='2.6' fill='%235a3412'/%3E%3C/svg%3E")}
+.board::after{right:-3cqw;top:-6cqw;width:11cqw;height:11.4cqw;transform:scaleX(-1) rotate(-8deg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -34 60 62'%3E%3Cpath d='M-6 18 L-6 26 M6 18 L6 26' stroke='%23f0a91a' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='2' cy='6' r='17' fill='%23ffd84d' stroke='%234a2a1a' stroke-width='3'/%3E%3Ccircle cx='-6' cy='-12' r='12' fill='%23ffd84d' stroke='%234a2a1a' stroke-width='3'/%3E%3Ccircle cx='0' cy='2' r='14' fill='%23ffd84d'/%3E%3Cpath d='M-18 -11 L-27 -7 L-18 -3Z' fill='%23ff9a1f' stroke='%234a2a1a' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='-9' cy='-14' r='2.6' fill='%234a2a1a'/%3E%3Cpath d='M6 4 Q14 2 16 10 Q8 12 6 4Z' fill='%23f5c22e' stroke='%234a2a1a' stroke-width='2'/%3E%3Cpath d='M-4 -24 Q-2 -31 3 -27' stroke='%234a2a1a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* Moinho girando sobre o mesmo desenho da arte, nuvem passando e borboleta. */
+.fx .mill{position:absolute;left:calc(712 / 941 * 100%);top:calc(110 / 1672 * 100%);width:calc(200 / 941 * 100cqw);height:calc(200 / 941 * 100cqw)}
+.fx .mill-blades{animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fx .cloud{position:absolute;top:1.2%;left:0;width:22cqw;animation:drift 70s linear -20s infinite;opacity:.95}
+@keyframes drift{from{transform:translateX(-26cqw)}to{transform:translateX(104cqw)}}
+.fx .fly{position:absolute;left:30%;top:15%;width:6cqw;height:6cqw;animation:flutter-path 18s ease-in-out infinite}
+.fx .fly svg{width:100%;height:100%;overflow:visible}
+.fx .wing{transform-box:fill-box;transform-origin:right center;animation:flap .32s ease-in-out infinite alternate}
+.fx .wing-r{transform-origin:left center}
+@keyframes flap{to{transform:scaleX(.25)}}
+@keyframes flutter-path{0%{transform:translate(0,0) rotate(-8deg)}20%{transform:translate(9cqw,-4cqw) rotate(6deg)}40%{transform:translate(20cqw,2cqw) rotate(-4deg)}60%{transform:translate(12cqw,7cqw) rotate(8deg)}80%{transform:translate(2cqw,4cqw) rotate(-6deg)}100%{transform:translate(0,0) rotate(-8deg)}}
+/* A Sniglet é larga: os botões usam letra um pouco menor para caber numa linha. */
+
+.btn-rsvp{font-size:5cqw}
+.btn-gifts{font-size:3.6cqw}
+</style>
+</head>
+<body>
+<div class="stage">
+<img class="bg" src="{{art_url}}" alt="">
+<main class="card">
+  <img class="art" src="{{art_url}}" alt="Fazendinha com celeiro vermelho, moinho, vaquinha, porquinho, ovelha, galinha com pintinhos e girassóis">
+  <div class="fx" aria-hidden="true">
+<svg class="cloud" viewBox="-130 -76 260 110"><g fill="#fff"><ellipse cx="0" cy="0" rx="110" ry="32"/><circle cx="-50" cy="-16" r="38"/><circle cx="8" cy="-36" r="46"/><circle cx="60" cy="-12" r="32"/></g></svg>
+  <svg class="mill mill-bg" viewBox="712 110 200 200"><defs><linearGradient id="fz-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="520"><stop offset="0" stop-color="#5fb8ee"/><stop offset=".6" stop-color="#9ed6f7"/><stop offset="1" stop-color="#d7f0fd"/></linearGradient><linearGradient id="fz-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe79a"/><stop offset="1" stop-color="#a5db7f"/></linearGradient><clipPath id="fz-disk"><circle cx="812" cy="210" r="98"/></clipPath></defs><g clip-path="url(#fz-disk)"><rect x="0" y="0" width="941" height="520" fill="url(#fz-sky)"/><path d="M0 330 C120 270 230 300 330 318 S520 262 640 300 S820 330 941 296 V520 H0Z" fill="url(#fz-hill)"/><path d="M796 218 L828 218 L860 470 L764 470Z" fill="#f3e3c3" stroke="#8a6342" stroke-width="5" stroke-linejoin="round"/><path d="M788.4 278 L835.6 278" stroke="#8a6342" stroke-width="4"/><path d="M780.1 343 L843.9 343" stroke="#8a6342" stroke-width="4"/><path d="M771.9 408 L852.1 408" stroke="#8a6342" stroke-width="4"/><path d="M800 234 L850 440 M824 234 L774 440" stroke="#c8a77d" stroke-width="4"/><path d="M778 470 L846 470 L846 430 Q812 404 778 430Z" fill="#c9372d" stroke="#8a2a22" stroke-width="4"/><rect x="802" y="440" width="20" height="30" rx="8" fill="#6e2c20"/><path d="M786 218 L812 188 L838 218Z" fill="#c9372d" stroke="#8a2a22" stroke-width="4" stroke-linejoin="round"/></g></svg>
+  <svg class="mill mill-blades" viewBox="-100 -100 200 200"><g transform="rotate(0)"><rect x="-5" y="-92" width="10" height="84" rx="4" fill="#8a6342"/><path d="M5 -88 L30 -84 L26 -22 L5 -18Z" fill="#fff8e7" stroke="#8a6342" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 -70 L27 -68 M7 -52 L28 -50 M6 -36 L27 -35" stroke="#e0b98a" stroke-width="2.5"/></g><g transform="rotate(90)"><rect x="-5" y="-92" width="10" height="84" rx="4" fill="#8a6342"/><path d="M5 -88 L30 -84 L26 -22 L5 -18Z" fill="#fff8e7" stroke="#8a6342" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 -70 L27 -68 M7 -52 L28 -50 M6 -36 L27 -35" stroke="#e0b98a" stroke-width="2.5"/></g><g transform="rotate(180)"><rect x="-5" y="-92" width="10" height="84" rx="4" fill="#8a6342"/><path d="M5 -88 L30 -84 L26 -22 L5 -18Z" fill="#fff8e7" stroke="#8a6342" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 -70 L27 -68 M7 -52 L28 -50 M6 -36 L27 -35" stroke="#e0b98a" stroke-width="2.5"/></g><g transform="rotate(270)"><rect x="-5" y="-92" width="10" height="84" rx="4" fill="#8a6342"/><path d="M5 -88 L30 -84 L26 -22 L5 -18Z" fill="#fff8e7" stroke="#8a6342" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 -70 L27 -68 M7 -52 L28 -50 M6 -36 L27 -35" stroke="#e0b98a" stroke-width="2.5"/></g><circle r="13" fill="#c9372d" stroke="#8a2a22" stroke-width="4"/><circle r="4" fill="#ffd84d"/></svg>
+  <span class="fly"><svg viewBox="-30 -24 60 48"><g class="wing wing-l"><path d="M-2 -2 C-14 -26 -32 -20 -26 -4 C-32 6 -18 20 -2 4Z" fill="#ff8fb7" stroke="#4a2a1a" stroke-width="2.5"/><circle cx="-16" cy="-10" r="4" fill="#fff" opacity=".8"/></g><g class="wing wing-r"><path d="M2 -2 C14 -26 32 -20 26 -4 C32 6 18 20 2 4Z" fill="#ffb347" stroke="#4a2a1a" stroke-width="2.5"/><circle cx="16" cy="-10" r="4" fill="#fff" opacity=".8"/></g><rect x="-2.5" y="-12" width="5" height="26" rx="2.5" fill="#4a2a1a"/><path d="M-1 -12 Q-6 -20 -9 -20 M1 -12 Q6 -20 9 -20" stroke="#4a2a1a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+  </div>
+  <div class="board"></div>
+  <p class="slot hello" data-fit>Vem pra fazendinha!</p>
+  <h1 class="slot name" data-fit>{{child_name}}</h1>
+  <p class="slot age" data-fit>{{age_label}}</p>
+  <p class="slot message" data-fit>{{message}}</p>
+
+  <div class="tile tile-date">
+    <b>Data</b>
+    <p class="value"><span class="row date-day" data-fit>{{event_date_short}}</span><span class="row date-week" data-fit>{{event_weekday}}</span></p>
+  </div>
+  <div class="tile tile-time">
+    <b>Horário</b>
+    <p class="value time-value" data-fit>{{event_time}}</p>
+  </div>
+  <a class="tile tile-place" data-action="maps" aria-label="Local: {{location_name}}. Abrir no mapa">
+    <b>Local</b>
+    <span class="value place-value" data-fit>{{location_name}}</span>
+    <span class="more">ver no mapa</span>
+  </a>
+
+  <button class="btn btn-rsvp" type="button" data-action="rsvp" data-fit>
+    <svg class="icon" viewBox="-30 -30 60 60" aria-hidden="true"><circle cx="0" cy="-15" r="10"/><circle cx="14.3" cy="-4.6" r="10"/><circle cx="8.8" cy="12.1" r="10"/><circle cx="-8.8" cy="12.1" r="10"/><circle cx="-14.3" cy="-4.6" r="10"/><circle r="8" fill="#ffd24d" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg>
+    Confirmar presença
+  </button>
+  <button class="btn btn-gifts" type="button" data-action="gifts" data-fit>Sugestões de presentes</button>
+</main>
+</div>
+</body>
+</html>
